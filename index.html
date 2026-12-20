@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="100 Push-Ups">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>100 Push-Ups — 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--text:#f4f7fb;--muted:#9aabc1;--green:#43d18b;--line:#293950;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#14233a 0,#0b1220 45%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:24px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font-size:11px;letter-spacing:.13em;color:var(--green);font-weight:800}.year{color:var(--muted);font-size:13px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.02;margin:12px 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0 0 24px}
+.panel{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 36px #0002}
+.hero{background:linear-gradient(130deg,#173c3b,#142b3c 70%);border-color:#28645a}.big{font-size:42px;font-weight:850;letter-spacing:-.04em}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:15px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-bottom:7px}.stat strong{font-size:27px;font-variant-numeric:tabular-nums}
+.progress{height:11px;background:#26384d;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;background:var(--green);border-radius:99px;width:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0b1525;color:var(--text);font:inherit}button,.button{border:0;border-radius:12px;padding:13px 16px;background:var(--green);color:#062319;font-weight:800;font-size:15px;cursor:pointer}form button{grid-column:1/-1}.secondary{background:#26384d;color:var(--text)}.danger{background:#482832;color:#ffd6d6;padding:8px 10px;font-size:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}h2{font-size:19px;margin:0 0 14px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow,.day{text-align:center;font-size:11px;color:var(--muted);padding:7px 0}.day{border-radius:8px;background:#1a2940;color:var(--text);min-height:35px;display:flex;align-items:center;justify-content:center;position:relative}.day.done{background:#176447;color:#eafff4;font-weight:800}.day.partial{background:#5a4b24;color:#fff1c4}.day.today{outline:2px solid #fff;outline-offset:-2px}.day.empty{background:transparent}.monthnav{display:flex;align-items:center;gap:12px}.monthnav button{padding:7px 11px}.entry{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}.entry:last-child{border:0}.entry strong{font-variant-numeric:tabular-nums}.pill{font-size:11px;color:var(--green);background:#153b32;padding:5px 8px;border-radius:99px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{font-size:13px;padding:10px 12px}.foot{color:var(--muted);font-size:12px;line-height:1.5;text-align:center;margin-top:22px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+ <div class="top"><span class="tag">THE YEAR-LONG CHALLENGE</span><span class="year">2027 · 365 DAYS</span></div>
+ <h1>100 Push-Ups<br>Every Day.</h1><p class="sub">Build the habit. Log every rep. Finish the year strong.</p>
+ <section class="panel hero">
+  <div class="muted" style="font-size:12px;letter-spacing:.08em">TOTAL REPS COMPLETED</div>
+  <div class="big" id="total">0</div>
+  <div class="progress"><span id="bar"></span></div>
+  <div class="sectionhead"><span class="muted" id="progressText">0% of 36,500</span><span class="pill" id="pace">Let's get started</span></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><small>DAILY AVERAGE</small><strong id="average">0</strong></div>
+  <div class="stat"><small>DAYS LOGGED</small><strong id="days">0 / 365</strong></div>
+  <div class="stat"><small>REPS TO GO</small><strong id="remaining">36,500</strong></div>
+  <div class="stat"><small>NEEDED / DAY</small><strong id="needed">100</strong></div>
+ </section>
+ <section class="panel">
+  <h2>Log your push-ups</h2>
+  <form id="logForm">
+   <div><label for="logDate">DATE</label><input id="logDate" type="date" min="2027-01-01" max="2027-12-31" required></div>
+   <div><label for="reps">PUSH-UPS COMPLETED</label><input id="reps" type="number" min="0" step="1" value="100" required></div>
+   <button type="submit" id="saveBtn">Save daily total</button>
+  </form>
+  <p class="muted" style="font-size:12px;margin:12px 0 0">You can log multiple sets throughout the day by adding them to your daily total before saving. Saving a date again replaces its previous total.</p>
+ </section>
+ <section class="panel">
+  <div class="sectionhead"><h2>Year calendar</h2><div class="monthnav"><button class="secondary" id="prev" aria-label="Previous month">‹</button><strong id="monthName">January</strong><button class="secondary" id="next" aria-label="Next month">›</button></div></div>
+  <div class="calendar" id="calendar"></div>
+  <p class="muted" style="font-size:12px;margin:12px 0 0">Green = 100+ reps · Gold = 1–99 reps · Tap a day to edit it.</p>
+ </section>
+ <section class="panel">
+  <div class="sectionhead"><h2>Recent activity</h2><span class="muted" id="activityCount"></span></div>
+  <div id="history"><p class="muted">Your logged days will appear here.</p></div>
+ </section>
+ <section class="panel">
+  <h2>Your data</h2>
+  <p class="muted" style="font-size:13px">Your entries are saved on this device. Export a backup occasionally, especially before changing phones or clearing browser data.</p>
+  <div class="actions"><button class="secondary" id="export">Export backup</button><button class="secondary" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" hidden><button class="danger" id="clear">Clear all data</button></div>
+ </section>
+ <p class="foot">Your target: 36,500 push-ups in 2027. Missed a day? Keep going — your annual average is the goal. Data stays in this browser on this device.</p>
+</main>
+<script>
+const KEY='pushup-tracker-2027-v1', TARGET=36500, START='2027-01-01';
+let entries=load(), month=0;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function dateKey(d){return d.toISOString().slice(0,10)}
+function fmt(n){return Math.round(n).toLocaleString('en-GB')}
+function dayOfYear(s){return Math.floor((Date.parse(s+'T00:00:00Z')-Date.parse(START+'T00:00:00Z'))/86400000)+1}
+function render(){
+ const pairs=Object.entries(entries).filter(([d,n])=>d>=START&&d<='2027-12-31'&&Number.isInteger(n)&&n>=0).sort((a,b)=>a[0].localeCompare(b[0]));
+ const total=pairs.reduce((s,[d,n])=>s+n,0), logged=pairs.length;
+ const latest=pairs.reduce((m,[d])=>Math.max(m,dayOfYear(d)),0);
+ const elapsed=Math.max(1,latest), avg=total/elapsed, remaining=Math.max(0,TARGET-total), daysLeft=Math.max(0,365-latest), needed=daysLeft?remaining/daysLeft:remaining;
+ $('total').textContent=fmt(total);$('average').textContent=avg.toFixed(1);$('days').textContent=logged+' / 365';$('remaining').textContent=fmt(remaining);$('needed').textContent=needed.toFixed(1);
+ const pct=Math.min(100,total/TARGET*100);$('bar').style.width=pct+'%';$('progressText').textContent=pct.toFixed(1)+'% of 36,500';
+ $('pace').textContent=avg>=100?'On or above pace':'Keep building';$('activityCount').textContent=logged+' days';
+ const history=$('history');history.innerHTML='';
+ pairs.slice().reverse().slice(0,12).forEach(([d,n])=>{const row=document.createElement('div');row.className='entry';const left=document.createElement('span');left.textContent=new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});const right=document.createElement('span');right.style.display='flex';right.style.alignItems='center';right.style.gap='10px';const val=document.createElement('strong');val.textContent=fmt(n)+' reps';const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this day\\'s entry?')){delete entries[d];save()}};right.append(val,del);row.append(left,right);history.append(row)});
+ if(!pairs.length)history.innerHTML='<p class="muted">Your logged days will appear here.</p>';
+ renderCalendar();
+}
+function renderCalendar(){
+ const cal=$('calendar');cal.innerHTML='';const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];names.forEach(x=>{const e=document.createElement('div');e.className='dow';e.textContent=x;cal.append(e)});
+ const first=new Date(2027,month,1), count=new Date(2027,month+1,0).getDate();$('monthName').textContent=first.toLocaleDateString('en-GB',{month:'long'});
+ for(let i=0;i<first.getDay();i++){const e=document.createElement('div');e.className='day empty';cal.append(e)}
+ for(let day=1;day<=count;day++){const d='2027-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'), n=entries[d];const e=document.createElement('button');e.className='day'+(n!==undefined?(n>=100?' done':' partial'):'');e.textContent=day;e.title=n===undefined?'No entry':n+' push-ups';e.onclick=()=>{ $('logDate').value=d;$('reps').value=n===undefined?100:n;$('saveBtn').textContent='Update daily total';$('reps').focus();window.scrollTo({top:0,behavior:'smooth'})};cal.append(e)}
+}
+$('logForm').addEventListener('submit',e=>{e.preventDefault();const d=$('logDate').value,n=Number($('reps').value);if(!d||d<START||d>'2027-12-31'||!Number.isInteger(n)||n<0)return;entries[d]=n;save();$('saveBtn').textContent='Save daily total'});
+$('prev').onclick=()=>{month=(month+11)%12;renderCalendar()};$('next').onclick=()=>{month=(month+1)%12;renderCalendar()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='push-up-tracker-2027-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!data||Array.isArray(data)||typeof data!=='object')throw 0;for(const [d,n] of Object.entries(data)){if(!/^2027-\d\d-\d\d$/.test(d)||!Number.isInteger(n)||n<0)throw 0}if(confirm('Import and replace your current tracker data?')){entries=data;save()}}catch{alert('That backup file is not valid.')}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('Permanently clear all saved push-up entries on this device?')){entries={};save()}};
+const today=new Date();$('logDate').value=today.getFullYear()===2027?dateKey(today):START;
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
