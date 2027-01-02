@@ -293,10 +293,10 @@ function renderHero() {
     box.replaceChildren(...kids.flat().filter(x => x));
     if (k) { const b = [...box.querySelectorAll('button')].find(b => b.dataset.k === k); if (b) b.focus({ preventScroll: true }); }
   };
-  if (!key) return put(h('h1', {}, 'Daily goals, all of 2027'), h('p', { class: 'lead' }, 'Do them every day. Friends are watching.'));
+  if (!key) return put(h('h1', {}, 'Daily habits, all of 2027'), h('p', { class: 'lead' }, 'Do them every day. Friends are watching.'));
   if (!S) return put(h('h1', {}, offline ? 'Can’t load this yet' : 'Loading…'), offline && h('p', { class: 'lead' }, 'Check your connection. It will keep trying.'));
   const t = today(), head = who => h('div', { class: 'who' }, h('span', {}, who), h('span', {}, t < START || t > END ? '2027' : `Day ${dayNo(t)} of 365`));
-  if (t > END) return put(head('Daily goals'), h('h1', {}, 'That’s 2027 done'), h('p', { class: 'lead' }, 'Nothing more to log. The whole year is below.'));
+  if (t > END) return put(head('Daily habits'), h('h1', {}, 'That’s 2027 done'), h('p', { class: 'lead' }, 'Nothing more to log. The whole year is below.'));
   if (S.me) {
     const gs = goalsOn(S.me, t), left = gs.filter(g => !done(logOf(g, t)));
     if (!gs.length) return put(head(me().name), h('h1', {}, `Hi ${me().name}, pick your goals`), h('p', { class: 'lead' }, 'Choose what you’ll do every day. You can change it whenever you like.'), btn('Add a goal', () => editGoal(null), 'btn yellow'));
@@ -310,7 +310,7 @@ function renderHero() {
   const playing = S.people.filter(p => goalsOn(p.id, t).length), lazy = playing.filter(p => dayState(p.id, t) !== 'done'), idle = lazy.filter(p => dayState(p.id, t) === 'open');
   const title = !playing.length ? 'No goals set yet' : !lazy.length ? (playing.length > 1 ? 'Everyone’s done today' : `${playing[0].name} is done today`)
     : idle.length === lazy.length ? `${names(idle.map(p => p.name))} ${idle.length > 1 ? 'have' : 'has'} done nothing today` : `${names(lazy.map(p => p.name))} ${lazy.length > 1 ? 'aren’t' : 'isn’t'} finished today`;
-  put(head('Daily goals'), h('h1', {}, title), h('p', { class: 'lead' }, lazy.length ? `${timeLeft()} left.` : playing.length ? 'Annoyingly good.' : ''),
+  put(head('Daily habits'), h('h1', {}, title), h('p', { class: 'lead' }, lazy.length ? `${timeLeft()} left.` : playing.length ? 'Annoyingly good.' : ''),
     lazy.length && h('div', { class: 'row', style: 'margin-top:22px' }, lazy.map(p => btn('Roast ' + p.name, () => startRoast(p.id, t), 'btn yellow')),
       btn('Nudge the group chat', () => share(`${names(lazy.map(p => p.name))} still ${lazy.length > 1 ? 'haven’t' : 'hasn’t'} finished today. ${timeLeft()} left.`), 'btn line')));
 }
@@ -561,7 +561,7 @@ function sendLink(name, k) {
   $('personStep1').hidden = true; $('personStep2').hidden = false;
   $('personDone').textContent = `Send ${name} this link`;
   $('personWarn').textContent = `It signs them in as ${name}, so only send it to them.`;
-  $('personSend').onclick = () => share(`Here’s your sign-in link for our daily goals, ${name}. Keep it to yourself. Open it and pick your goals:`, url);
+  $('personSend').onclick = () => share(`Here’s your sign-in link for our daily habits, ${name}. Keep it to yourself. Open it and pick your goals:`, url);
   if (!$('person').open) $('person').showModal();
 }
 $('personForm').addEventListener('submit', async e => {
@@ -571,7 +571,7 @@ $('personForm').addEventListener('submit', async e => {
 for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => b.closest('dialog').close());
 function backup() {
   const mine = S.goals.filter(g => g.p === S.me), data = { name: me().name, goals: mine, logs: S.logs.filter(l => mine.some(g => g.id === l.g)), notes: S.notes.filter(n => n.p === S.me) };
-  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'daily-goals-2027-backup.json' });
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'daily-habits-2027-backup.json' });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 

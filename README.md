@@ -1,6 +1,6 @@
-# Daily Goals 2027
+# Daily Habits 2027
 
-A group tracker for daily goals. Each person sets their own: hit a number (100 push-ups), hit any one of several (50 pull-ups or 100 push-ups, and a mix counts), or just tick it off (read). Friends follow with an invite link, react, comment, and roast whoever's slacking.
+A group tracker for daily habits. Each person sets their own: hit a number (100 push-ups), hit any one of several (50 pull-ups or 100 push-ups, and a mix counts), or just tick it off (read). Friends follow with an invite link, react, comment, and roast whoever's slacking.
 
 This `dev` branch is the multi-person version. The live site runs from `main` (push-ups only).
 
