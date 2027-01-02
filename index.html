@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#2142B0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="100 Push-Ups">
+<meta name="apple-mobile-web-app-title" content="Daily Goals">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="100 push-ups a day, all of 2027">
+<meta property="og:title" content="Daily goals, all of 2027">
 <meta property="og:description" content="See who's keeping up. Roast who isn't.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>100 Push-Ups 2027</title>
+<title>Daily Goals 2027</title>
 <style>
 @font-face{font-family:Display;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@6.0.3/files/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Text;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow@6.0.3/files/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -95,7 +95,25 @@ label{font-weight:700;display:grid;gap:5px}
 .err{color:var(--cone);font-weight:700}
 footer.wrap{padding-top:8px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 footer .row{margin-top:12px}
-dialog{border:0;border-radius:8px;padding:22px;width:min(440px,calc(100vw - 32px));color:var(--ink)}
+.goals{display:grid;gap:26px;margin:24px 0 18px}.goal h2{margin:0;font-size:30px}.goal .sub{color:#D5DEFA;margin-top:4px}
+.goal .tally{margin:14px 0 14px}.addrow{display:grid;gap:6px;margin-bottom:12px;max-width:520px}.addrow .adds{margin:0}.unit{font-weight:700}
+.tick{display:flex;align-items:center;gap:16px;width:100%;max-width:520px;min-height:64px;padding:8px 16px;border-radius:6px;box-shadow:inset 0 0 0 2px #7F97E4;color:#fff;font:700 30px/1 Display,sans-serif;text-align:left}
+.tick .box{flex:none;width:36px;height:36px;border:3px solid currentColor;border-radius:4px;display:grid;place-items:center;font:700 26px/1 Text,sans-serif}
+.tick[aria-pressed=true]{background:#fff;color:var(--mat);box-shadow:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-top:20px}.tabs button{flex:none;padding:0 16px;font-weight:700;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line);background:var(--card)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.gstat{margin:18px 0}.gstat h3{font-size:24px;margin-bottom:4px}
+.dayhead{margin:26px 0 12px}.dayhead:first-child{margin-top:0}.pname{font-weight:700;color:var(--ink)}
+.glist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.glist li{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}.glist .amt{color:var(--soft)}
+.mark{flex:none;width:24px;height:24px;border-radius:4px;display:grid;place-items:center;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 2px var(--line)}
+.ok .mark{background:var(--mat);color:#fff;box-shadow:none}.some .mark{background:var(--court);box-shadow:none}.miss .no .mark,.part .no .mark:not(:empty){color:var(--cone)}
+footer section{margin:0 0 34px;max-width:620px}footer section p{margin-bottom:12px}.plain{list-style:none;margin:0 0 14px;padding:0}
+.plain li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:4px 0;min-height:48px;overflow-wrap:anywhere}.row.tight{margin:0;gap:4px 14px;justify-content:flex-end}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.check{display:flex;align-items:center;gap:12px;min-height:44px}.check input{width:26px;height:26px;flex:none;accent-color:var(--mat)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--floor);border-radius:6px;padding:0 12px;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line)}.seg button{font-weight:700;border-radius:6px}.seg button[aria-pressed=true]{background:var(--mat);color:#fff}
+.optrow{display:grid;grid-template-columns:100px minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:10px}.optrow.or:before{content:"or";grid-column:1/-1;font-weight:700}
+dialog{max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:8px;padding:22px;width:min(440px,calc(100vw - 32px));color:var(--ink)}
 dialog::backdrop{background:#111c42b3}
 dialog form,.gate form{display:grid;gap:14px}
 .gate.wrap{padding-top:32px;padding-bottom:40px;display:grid;gap:34px}.gate form{max-width:440px}
@@ -108,6 +126,7 @@ dialog form,.gate form{display:grid;gap:14px}
 <div class="status" id="status" role="status" hidden></div>
 <header><div class="wrap" id="hero"></div></header>
 <div class="wrap gate" id="gate" hidden></div>
+<nav class="wrap tabs" id="tabs" aria-label="Whose days to show" hidden></nav>
 <main class="wrap" id="main" hidden>
   <div class="side">
     <section class="year" id="year"></section>
@@ -116,13 +135,30 @@ dialog form,.gate form{display:grid;gap:14px}
   <section id="feed" aria-label="Day by day"></section>
 </main>
 <footer class="wrap" id="foot"></footer>
-<dialog id="editor"><form id="editForm">
-  <h2 id="editTitle" style="margin:0"></h2>
-  <label>Push-ups that day<input id="editReps" type="number" inputmode="numeric" min="0" max="5000" step="1" required></label>
-  <label><span id="editNoteLabel"></span><textarea id="editNote" maxlength="280" rows="3"></textarea></label>
-  <div class="row"><button class="btn" type="submit">Save</button><button class="btn line" type="button" id="editCancel">Cancel</button></div>
+<dialog id="day" aria-labelledby="dayTitle"><form id="dayForm">
+  <h2 id="dayTitle" style="margin:0"></h2>
+  <div id="dayFields" style="display:grid;gap:14px"></div>
+  <label><span id="dayNoteLabel"></span><textarea id="dayNote" maxlength="280" rows="3"></textarea></label>
+  <div class="row"><button class="btn" type="submit">Save</button><button class="btn line" type="button" data-close>Cancel</button></div>
 </form></dialog>
-<input id="importFile" type="file" accept="application/json,.json" hidden>
+<dialog id="goal" aria-labelledby="goalHead"><form id="goalForm">
+  <h2 id="goalHead" style="margin:0"></h2>
+  <div class="chips" id="goalPresets"></div>
+  <label>Goal<input id="goalTitle" maxlength="40" autocomplete="off"></label>
+  <div class="seg" id="goalKind"></div>
+  <div id="goalNums"><div id="goalOpts"></div><button class="link" type="button" id="goalOr">Add another way to hit it</button></div>
+  <label>Counts from<input id="goalStart" type="date" min="2027-01-01"></label>
+  <p class="small" id="goalHint">A new number counts from today. Past days keep their result.</p>
+  <p class="err" id="goalErr" role="alert"></p>
+  <div class="row"><button class="btn" type="submit" id="goalSave">Save goal</button><button class="btn line" type="button" data-close>Cancel</button><button class="link" type="button" id="goalStop">Stop this goal</button></div>
+</form></dialog>
+<dialog id="person" aria-label="Add someone">
+  <form id="personForm"><div id="personStep1" style="display:grid;gap:14px"><h2 style="margin:0">Add someone</h2>
+    <label>Their name<input id="personName" maxlength="24" autocomplete="off"></label><p class="err" id="personErr" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">Add</button><button class="btn line" type="button" data-close>Cancel</button></div></div></form>
+  <div id="personStep2" hidden><h2 id="personDone"></h2><p id="personWarn" style="margin-bottom:16px"></p>
+    <div class="row"><button class="btn" type="button" id="personSend">Send link</button><button class="btn line" type="button" data-close>Close</button></div></div>
+</dialog>
 <noscript><p class="wrap">This app needs JavaScript switched on.</p></noscript>
 <script src="config.js"></script>
 <script src="app.js"></script>

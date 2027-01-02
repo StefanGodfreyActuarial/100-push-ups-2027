@@ -1,30 +1,28 @@
-# 100 Push-Ups 2027
+# Daily Goals 2027
 
-Log 100 push-ups a day for a year. Friends follow along with an invite link, react, comment, and roast you on the days you miss.
+A group tracker for daily goals. Each person sets their own: hit a number (100 push-ups), hit any one of several (50 pull-ups or 100 push-ups, and a mix counts), or just tick it off (read). Friends follow with an invite link, react, comment, and roast whoever's slacking.
 
-Without setup it works as a private tracker on one phone. The setup below switches on friends mode.
+This `dev` branch is the multi-person version. The live site runs from `main` (push-ups only).
 
-## Switch on friends mode (about 10 minutes, free)
+## Files
 
-Comments need somewhere online to live. This uses [Supabase](https://supabase.com), on its free plan.
+- `index.html`, `app.js`, `sw.js`, `config.js`: the app
+- `setup.sql`: database for the push-ups version (already run)
+- `habits.sql`: database for this version. Separate tables. It copies the push-ups data in and never changes the original. Safe to run again.
+- `habits-golive.sql`: run once at the moment this version replaces the live one. Takes a final copy of the push-ups data.
 
-1. Sign up at supabase.com and create a new project. Any name; pick a London or EU region.
-2. Open **SQL Editor**, paste in everything from `setup.sql`, and press **Run**.
-3. The result shows your **owner key** and an **invite code**. Save the owner key in your password manager. Never put it in this repo.
-4. In the project's **API keys** settings, copy the **publishable** key (`sb_publishable_...`). Also copy the project URL (`https://something.supabase.co`).
-5. In this repo, edit `config.js` and paste in the URL and the publishable key. These two are safe to be public. The *secret* key is not, so never use that one.
-6. Wait a minute for GitHub Pages to update, open the site, and sign in under "I'm Stefan" with the owner key.
-7. Press **Share invite link** and send it to your friends.
+## Going live
 
-## On an iPhone
+1. Run `habits.sql` in Supabase's SQL Editor.
+2. Merge `dev` into `main`.
+3. As soon as the new site shows, run `habits-golive.sql`.
 
-Open the site in Safari, then Share > Add to Home Screen. The Home Screen app starts signed out, so paste the owner key (or, for friends, the invite link) once more there.
+The same owner key and invite link keep working. To go back, revert the merge: the old tables are still there, without anything logged since.
 
 ## Good to know
 
-- Friends need no account. They type a name the first time they comment.
-- You can delete any comment. Friends can delete their own.
-- If the invite link gets out, press **Replace invite link**. The old one stops working.
-- There are no push notifications. New comments show in a bar at the top when you open the app.
-- Supabase pauses free projects after about a week with very little activity, and emails you first. Daily use should prevent it. If it happens, press Resume in the Supabase dashboard; nothing is lost.
-- Lost your owner key? Run `setup.sql` again. It keeps your data and shows the key.
+- **People:** the group owner adds them under People and sends each a personal sign-in link. Anyone with that link can log as them.
+- **Changing a goal's number** counts from today. Past days keep their result.
+- **Stopping a goal** keeps its history.
+- **On an iPhone:** Safari > Share > Add to Home Screen. The Home Screen app starts signed out, so paste the sign-in link once more there.
+- Never put the owner key, a sign-in link, or Supabase's secret key in this repo.
