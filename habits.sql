@@ -271,12 +271,20 @@ begin
     or exists (select 1 from habits.people where id = v_me and admin));
 end $$;
 
+-- True when every goal running that day was finished
+create or replace function habits.day_done(p_person int, p_day date) returns boolean
+language sql stable set search_path = '' as $$
+  select coalesce(bool_and(coalesce(l.share, 0) >= 0.9999), false)
+  from habits.goals g left join habits.logs l on l.goal_id = g.id and l.day = p_day
+  where g.person_id = p_person and g.start_day <= p_day and (g.end_day is null or p_day < g.end_day) $$;
+
 create or replace function public.habits_react(p_key text, p_friend text, p_person int, p_day date, p_emoji text, p_on boolean) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v_dev text := habits.device(p_friend);
 begin
   perform habits.who(p_key);
   perform habits.check_day(p_day);
+  if p_on and p_emoji = '🐔' and habits.day_done(p_person, p_day) then raise exception 'They finished that day. No chickens allowed'; end if;
   if p_on then insert into habits.reactions values (p_person, p_day, v_dev, p_emoji) on conflict do nothing;
   else delete from habits.reactions where person_id = p_person and day = p_day and friend = v_dev and emoji = p_emoji; end if;
 end $$;

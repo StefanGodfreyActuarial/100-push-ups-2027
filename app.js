@@ -381,6 +381,7 @@ function post(p, d) {
     })));
   const row = h('div', { class: 'row' });
   for (const [e, label] of Object.entries(EMOJI)) {
+    if (e === '🐔' && k === 'done') continue;        // finished the day: encouragement only
     const r = S.reactions.find(r => r.p === p && r.d === d && r.e === e), on = !!(r && r.mine);
     row.append(btn(e + (r ? ' ' + r.n : ''), ev => { ev.currentTarget.disabled = true; act('react', { p_key: key, p_friend: friend, p_person: p, p_day: d, p_emoji: e, p_on: !on }).catch(x => { say(x.message); renderFeed(true); }); }, 'react', { 'aria-pressed': String(on), 'aria-label': `${label}, ${r ? r.n : 0}` }));
   }
