@@ -1,5 +1,5 @@
 // Fresh copy when online, saved copy when offline.
-const CACHE = 'pushup-2027-v2';
+const CACHE = 'pushup-2027-v3';
 const FILES = ['./', './index.html', './app.js', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const FONTS = 'https://cdn.jsdelivr.net';
 self.addEventListener('install', e => e.waitUntil(
