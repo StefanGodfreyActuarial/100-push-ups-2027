@@ -17,7 +17,7 @@ This `dev` branch is the multi-person version. The live site runs from `main` (p
 2. Merge `dev` into `main`.
 3. As soon as the new site shows, run `habits-golive.sql`.
 
-The same owner key and invite link keep working. To go back, revert the merge: the old tables are still there, without anything logged since.
+The same owner key and invite link keep working. To go back, revert the merge and run `setup.sql` again: the old tables are still there, without anything logged since.
 
 ## Good to know
 
